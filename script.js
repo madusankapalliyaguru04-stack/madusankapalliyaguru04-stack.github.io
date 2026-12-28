@@ -1,45 +1,82 @@
 /* =========================================
    DATA: Project Case Studies
 ========================================= */
+const GITHUB = 'https://github.com/madusankapalliyaguru04-stack';
+
 const PROJECTS = {
-  aether: {
-    title: 'Aether AI Analytics',
-    cat: 'AI & Data Platform',
+  bread: {
+    title: 'BREAD',
+    cat: 'Delivery & Sales',
     year: '2026',
-    img: 'assets/project-ai.jpg',
-    desc: 'A next-generation telemetry and AI forecasting workspace designed for engineering and product teams. It streams live event pipelines, detects anomalies in real time, and presents insights inside a crisp dark glass interface with zero visual clutter.',
-    tags: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'WebSockets', 'Tailwind'],
+    img: 'assets/app-bread.jpg',
+    desc: 'A delivery app for bakeries. Tap a shop to load its usual order, enter what was delivered, returned and paid, and the net sale for the day is worked out for you. Drivers can find each shop on a map, share daily reports on WhatsApp, and keep working when the signal drops.',
+    tags: ['JavaScript', 'Firebase', 'Leaflet', 'Service Worker', 'PWA'],
     highlights: [
-      { value: '18ms', label: 'Avg Query Latency' },
-      { value: '1.2M+', label: 'Events / Minute' },
-      { value: '99.95%', label: 'Forecast Accuracy' },
+      { value: 'Offline', label: 'Works without a signal' },
+      { value: 'GPS', label: 'Shop map and navigation' },
+      { value: 'Team', label: 'Shared data with logins' },
     ],
+    live: '/BREAD/',
+    code: `${GITHUB}/BREAD`,
   },
-  nexus: {
-    title: 'Nexus Cloud Mesh',
-    cat: 'Cloud & Distributed API',
-    year: '2025',
-    img: 'assets/project-cloud.jpg',
-    desc: 'A high-throughput API gateway and distributed service mesh crafted to unify microservices across multi-region clusters. Includes automated circuit breaking, live observability traces, and zero-downtime deployment pipelines.',
-    tags: ['Node.js', 'Rust', 'Docker', 'Kubernetes', 'PostgreSQL', 'gRPC'],
+  label: {
+    title: 'Label Studio',
+    cat: 'Labels & Barcodes',
+    year: '2026',
+    img: 'assets/app-label.jpg',
+    desc: 'A label maker for packaged food. Edit the price, dates, batch number and ingredients, give every product its own barcode, and print a full A4 sheet at the exact size. It warns about duplicate barcodes and can mix several products on one sheet.',
+    tags: ['JavaScript', 'EAN-13', 'Code 128', 'jsPDF', 'PWA'],
     highlights: [
-      { value: '12ms', label: 'Edge Routing Time' },
-      { value: '99.99%', label: 'Cluster Uptime' },
-      { value: '4.8x', label: 'Throughput Gain' },
+      { value: '12-16', label: 'Labels per A4 sheet' },
+      { value: 'EAN-13', label: 'And Code 128 barcodes' },
+      { value: 'PDF', label: 'Export, even offline' },
     ],
+    live: '/LABAL/',
+    code: `${GITHUB}/LABAL`,
   },
-  vortex: {
-    title: 'Vortex Pay Studio',
-    cat: 'Web & Mobile Fintech',
-    year: '2025',
-    img: 'assets/project-fintech.jpg',
-    desc: 'A sleek cross-platform digital wallet and smart portfolio experience built with instant settlement flows, end-to-end encryption, and responsive 60fps micro-interactions tailored for modern financial apps.',
-    tags: ['React', 'React Native', 'GraphQL', 'Redis', 'Node.js', 'Stripe API'],
+  expenses: {
+    title: 'My Expenses',
+    cat: 'Personal Finance',
+    year: '2026',
+    img: 'assets/app-expenses.jpg',
+    desc: 'An expense manager that needs no account or server. Track income and spending across any number of accounts, move money between them, and see where it goes each month. An optional setup can collect bank SMS messages for you to sort. The picture shows sample data.',
+    tags: ['JavaScript', 'PWA', 'Google Apps Script'],
     highlights: [
-      { value: '<0.8s', label: 'App Cold Start' },
-      { value: '50K+', label: 'Active Wallets' },
-      { value: '4.9/5', label: 'User Rating' },
+      { value: 'Private', label: 'Data stored on your device' },
+      { value: '6 months', label: 'Income and expense chart' },
+      { value: 'Backup', label: 'Save and restore anytime' },
     ],
+    live: '/myexpences/',
+    code: `${GITHUB}/myexpences`,
+  },
+  dotpress: {
+    title: 'DotPress',
+    cat: 'Creative Tool',
+    year: '2026',
+    img: 'assets/app-dotpress.jpg',
+    desc: 'Drop in a photo and DotPress redraws it as dot-matrix art for a thermal receipt printer. Adjust the dot size and brightness, preview the result, then download a file ready to print. The studio needs a login.',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    highlights: [
+      { value: '576px', label: 'Thermal print width' },
+      { value: '3', label: 'Formats: PNG, JPG, WEBP' },
+      { value: 'Live', label: 'Preview as you adjust' },
+    ],
+    live: '/pos-dot-art/',
+    code: `${GITHUB}/pos-dot-art`,
+  },
+  salon: {
+    title: 'Salon Manager',
+    cat: 'Management System',
+    year: '2026',
+    img: 'assets/salon-cover.svg',
+    desc: 'A complete system for running a salon. Staff start and stop a work timer and see the jobs for the day, while the admin side handles bookings, customers, services, salaries with commission, and bills with discounts and advance payments. It runs on your own computer or server.',
+    tags: ['Python', 'Flask', 'SQLite'],
+    highlights: [
+      { value: '3 apps', label: 'Staff, admin, super admin' },
+      { value: 'Salary', label: 'Basic pay plus commission' },
+      { value: 'Secure', label: 'Hashed passwords, lockout' },
+    ],
+    code: `${GITHUB}/salon`,
   },
 };
 
@@ -188,10 +225,10 @@ document.querySelectorAll('.magnetic').forEach((btn) => {
   if (!el) return;
 
   const roles = [
-    'Full-Stack Software Developer',
-    'Creative Frontend Engineer',
-    'AI & Cloud Systems Builder',
-    'Interactive UI Craftsman',
+    'Web App Developer',
+    'Offline-First App Builder',
+    'Small Business Software Maker',
+    'Python & Flask Developer',
   ];
 
   let roleIdx = 0, charIdx = 0, deleting = false;
@@ -250,7 +287,7 @@ navLinks.forEach((link) => {
 });
 
 /* =========================================
-   7. SCROLL REVEAL, COUNTERS & SKILL BARS
+   7. SCROLL REVEAL & COUNTERS
 ========================================= */
 const revealObserver = new IntersectionObserver(
   (entries) => {
@@ -270,10 +307,6 @@ const revealObserver = new IntersectionObserver(
           counter.textContent = String(cur);
           if (cur >= target) clearInterval(timer);
         }, 28);
-      });
-
-      el.querySelectorAll('.bar-fill').forEach((bar) => {
-        bar.style.width = `${bar.dataset.width}%`;
       });
 
       revealObserver.unobserve(el);
@@ -324,7 +357,8 @@ document.querySelectorAll('.filter-btn').forEach((btn) => {
 const modal = document.getElementById('project-modal');
 const modalClose = document.getElementById('modal-close');
 const modalDismiss = document.getElementById('modal-dismiss');
-const modalCta = document.getElementById('modal-cta');
+const modalLive = document.getElementById('modal-live');
+const modalCode = document.getElementById('modal-code');
 
 function openModal(key) {
   const data = PROJECTS[key];
@@ -351,6 +385,10 @@ function openModal(key) {
     .map((t) => `<span class="tag">${t}</span>`)
     .join('');
 
+  modalLive.hidden = !data.live;
+  if (data.live) modalLive.href = data.live;
+  modalCode.href = data.code;
+
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -369,7 +407,6 @@ document.querySelectorAll('.project-card').forEach((card) => {
 
 modalClose?.addEventListener('click', closeModal);
 modalDismiss?.addEventListener('click', closeModal);
-modalCta?.addEventListener('click', closeModal);
 modal?.addEventListener('click', (e) => {
   if (e.target === modal) closeModal();
 });
@@ -378,48 +415,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* =========================================
-   11. TOAST, COPY EMAIL & CONTACT FORM
+   11. FOOTER YEAR
 ========================================= */
-const toast = document.getElementById('toast');
-const toastMsg = document.getElementById('toast-message');
-let toastTimer;
-
-function showToast(msg) {
-  if (!toast || !toastMsg) return;
-  toastMsg.textContent = msg;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-}
-
-const copyBtn = document.getElementById('copy-email-btn');
-const copyBadge = document.getElementById('copy-badge');
-copyBtn?.addEventListener('click', async () => {
-  const email = copyBtn.dataset.email;
-  try {
-    await navigator.clipboard.writeText(email);
-    copyBadge.textContent = 'Copied!';
-    showToast(`Copied ${email} to clipboard`);
-    setTimeout(() => (copyBadge.textContent = 'Copy'), 2200);
-  } catch {
-    showToast(`Email: ${email}`);
-  }
-});
-
-const contactForm = document.getElementById('contact-form');
-contactForm?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-
-  if (!name || !email || !message) {
-    showToast('Please fill in all fields before sending.');
-    return;
-  }
-
-  contactForm.reset();
-  showToast(`Transmission received! Thanks, ${name}.`);
-});
-
 document.getElementById('year').textContent = String(new Date().getFullYear());
