@@ -227,7 +227,7 @@ document.querySelectorAll('.magnetic').forEach((btn) => {
   const roles = [
     'Web App Developer',
     'Offline-First App Builder',
-    'Small Business Software Maker',
+    'Everyday Tools Maker',
     'Python & Flask Developer',
   ];
 
